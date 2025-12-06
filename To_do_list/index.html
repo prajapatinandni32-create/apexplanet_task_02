@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List with Fixed Delete Button</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fdfcfc;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 450px;
+            background: rgb(246, 245, 245);
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        #taskInput {
+            width: 95%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        ol {
+            margin-top: 20px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 10px 0;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .left-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        /* ------------ FIXED SIZE DELETE BUTTON ------------ */
+        .delete-btn {
+            width: 70px;      /* fixed width */
+            height: 35px;     /* fixed height */
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 15px;
+        }
+
+        .delete-btn:hover {
+            background: #e60000;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .container {
+                max-width: 90%;
+                padding: 15px;
+            }
+
+            li {
+                font-size: 16px;
+            }
+
+            .delete-btn {
+                width: 65px;
+                height: 32px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>&#128221; To-Do List</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter your task...">
+    <button onclick="addTask()">Add Task</button>
+
+    <ol id="taskList"></ol>
+</div>
+
+<script>
+    function addTask() {
+        let taskText = document.getElementById("taskInput").value;
+
+        if (taskText === "") {
+            alert("Please enter a task!");
+            return;
+        }
+
+        let ol = document.getElementById("taskList");
+
+        let li = document.createElement("li");
+
+        // left section
+        let left = document.createElement("div");
+        left.className = "left-section";
+
+        let checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+
+        checkbox.onchange = function () {
+            if (checkbox.checked) {
+                left.classList.add("completed");
+            } else {
+                left.classList.remove("completed");
+            }
+        };
+
+        left.appendChild(checkbox);
+        left.appendChild(document.createTextNode(taskText));
+
+        // delete button
+        let delBtn = document.createElement("button");
+        delBtn.className = "delete-btn";
+        delBtn.innerText = "Delete";
+
+        delBtn.onclick = function () {
+            li.remove();
+        };
+
+        li.appendChild(left);
+        li.appendChild(delBtn);
+
+        ol.appendChild(li);
+
+        document.getElementById("taskInput").value = "";
+    }
+</script>
+
+</body>
+</html>

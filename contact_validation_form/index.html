@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form With Validation</title>
+  <style>
+    body{
+      font-family: Arial;
+      background:#fdfcfc;
+      display:flex;
+      justify-content:center;
+      padding:40px;
+    }
+    .container{
+      background:white;
+      padding:30px;
+      width:350px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+    input, textarea{
+      width:100%;
+      padding:10px;
+      margin:10px 0;
+      border:1px solid #ccc;
+      border-radius:5px;
+    }
+    button{
+      width:100%;
+      padding:10px;
+      background:#4CAF50;
+      color:white;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+      font-size:16px;
+    }
+    .error{
+      color:red;
+      font-size:14px;
+      margin-top:-5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Contact Form</h2>
+    <form id="myForm">
+      
+      <input type="text" id="name" placeholder="Your Name">
+      <p id="nameError" class="error"></p>
+
+      <input type="email" id="email" placeholder="Your Email">
+      <p id="emailError" class="error"></p>
+
+      <textarea id="message" placeholder="Your Message"></textarea>
+      <p id="msgError" class="error"></p>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("myForm");
+
+    form.addEventListener("submit", function(e){
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let message = document.getElementById("message").value;
+
+      let valid = true;
+
+      // Reset error messages
+      document.getElementById("nameError").innerText = "";
+      document.getElementById("emailError").innerText = "";
+      document.getElementById("msgError").innerText = "";
+
+      // Name validation
+      if(name === ""){
+        document.getElementById("nameError").innerText = "Name is required!";
+        valid = false;
+      }
+
+      // Email validation
+      if(email === ""){
+        document.getElementById("emailError").innerText = "Email is required!";
+        valid = false;
+      } else if(!email.includes("@")){
+        document.getElementById("emailError").innerText = "Enter a valid email!";
+        valid = false;
+      }
+
+      // Message validation
+      if(message === ""){
+        document.getElementById("msgError").innerText = "Message cannot be empty!";
+        valid = false;
+      }
+
+      if(!valid){
+        e.preventDefault();
+      } else {
+        alert("Form submitted successfully!");
+      }
+    });
+  </script>
+
+</body>
+</html>
